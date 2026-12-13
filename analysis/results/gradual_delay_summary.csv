@@ -1,0 +1,4 @@
+fault,runs,cloudwatch_delay_detected,cloudwatch_delay_mean,cloudwatch_delay_std,highres_delay_detected,highres_delay_mean,highres_delay_std,model_k1_delay_detected,model_k1_delay_mean,model_k1_delay_std,model_k2_delay_detected,model_k2_delay_mean,model_k2_delay_std,model_k3_delay_detected,model_k3_delay_mean,model_k3_delay_std
+mem_leak,5,0/5,,,5/5,21.23,0.59,5/5,4.34,0.9,5/5,6.34,0.9,5/5,11.65,5.53
+pool_fill,8,8/8,95.23,15.47,8/8,21.83,10.66,8/8,6.57,1.4,8/8,8.57,1.4,8/8,10.57,1.4
+ramp_cpu,8,8/8,93.52,18.49,8/8,28.04,2.05,8/8,5.88,0.55,8/8,8.96,1.9,8/8,10.96,1.9

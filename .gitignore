@@ -31,3 +31,6 @@ aws_credentials*
 Thumbs.db
 .idea/
 .vscode/
+
+# Simulation runtime data
+sim/_data/

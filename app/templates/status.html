@@ -138,6 +138,14 @@
     .tile dt { color: var(--ink2); }
     .tile dd { margin: 0; text-align: right; font-weight: 600; }
 
+    .simtag { font-size: 11px; font-weight: 600; color: var(--ink2); background: var(--wash);
+              border-radius: 999px; padding: 2px 10px; margin-left: 8px; }
+    .simlog { list-style: none; margin: 10px 0 0; padding: 0; max-height: 220px; overflow-y: auto; font-size: 13px; }
+    .simlog li { padding: 3px 0 3px 10px; border-left: 3px solid var(--axis); margin-bottom: 3px; }
+    .simlog li.alert { border-left-color: var(--warning); font-weight: 600; }
+    .simlog li.scale, .simlog li.join { border-left-color: var(--good); font-weight: 600; }
+    .simlog li.kill { border-left-color: var(--critical); }
+    .simlog time { color: var(--ink2); margin-right: 8px; font-variant-numeric: tabular-nums; }
     details.panel { margin-top: 12px; }
     summary { cursor: pointer; font-weight: 650; font-size: 14px; }
     .tablewrap { overflow-x: auto; margin-top: 10px; }
@@ -272,6 +280,18 @@
     <h2>Instances</h2>
     <p class="sub">Each server answering requests. If one stops responding (for example, it is terminated), it shows here within seconds.</p>
     <div class="inst" id="instances"></div>
+  </section>
+
+  <section class="panel section" id="simPanel" hidden>
+    <h2>Self-healing <span class="simtag">SIMULATION: AWS replaced by local stand-ins</span></h2>
+    <p class="sub" id="simPhase">Waiting for the simulator&hellip;</p>
+    <div class="progress" id="simProgWrap" hidden><i id="simProg"></i></div>
+    <div class="runbar">
+      <span id="simFleet">&ndash;</span>
+      <button class="btn" id="simKill" type="button">Kill an instance</button>
+      <button class="btn" id="simReset" type="button">Reset fleet</button>
+    </div>
+    <ol class="simlog" id="simLog"></ol>
   </section>
 
   <details class="panel" id="tbl">
@@ -789,6 +809,44 @@
   $('tbl').addEventListener('toggle', renderTable);
   let raf = null;
   window.addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(render); });
+
+  // ---------- self-healing simulation panel (only present when the simulator is running) ----------
+  const MARK = { alert: 'Alert', scale: 'Scale out', kill: 'Instance lost', join: 'Instance joined' };
+  let simSeen = 0;
+  async function simPoll() {
+    try {
+      const res = await fetch('/sim/state', { cache: 'no-store' });
+      if (!res.ok) return;                                   // not running under the simulator
+      const s = await res.json();
+      $('simPanel').hidden = false;
+      $('simPhase').textContent = s.phase === 'calibrating'
+        ? 'Calibrating: learning normal behaviour from steady traffic. Wait until it finishes before starting a scenario.'
+        : s.phase === 'armed'
+          ? 'Armed: the Isolation Forest watches every instance; a sustained anomaly publishes an alert and the responder scales the group out.'
+          : 'Starting instances…';
+      $('simProgWrap').hidden = s.phase !== 'calibrating';
+      $('simProg').style.width = (s.progress * 100).toFixed(0) + '%';
+      const states = s.instances.map((i) => i.id + (i.state === 'healthy' ? '' : ' (' + i.state + ')')).join('  ·  ');
+      $('simFleet').textContent = 'Desired ' + s.desired + ' of max ' + s.max + '  —  ' + (states || 'no instances');
+      const log = $('simLog');
+      log.textContent = '';
+      s.events.slice().reverse().forEach((e) => {
+        const li = document.createElement('li');
+        li.className = e.kind;
+        const t = document.createElement('time');
+        t.textContent = new Date(e.t * 1000).toLocaleTimeString();
+        li.appendChild(t);
+        li.appendChild(document.createTextNode(e.msg));
+        log.appendChild(li);
+        if (e.id > simSeen && MARK[e.kind]) events.push({ t: e.t, label: MARK[e.kind] });
+      });
+      if (s.events.length) simSeen = Math.max(simSeen, s.events[s.events.length - 1].id);
+    } catch (err) { /* simulator not available */ }
+  }
+  $('simKill').addEventListener('click', () => fetch('/sim/kill', { method: 'POST' }).then(simPoll));
+  $('simReset').addEventListener('click', () => fetch('/sim/reset', { method: 'POST' }).then(simPoll));
+  setInterval(simPoll, 1500);
+  simPoll();
 
   setRunUi();
   poll();

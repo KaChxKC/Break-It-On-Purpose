@@ -1,0 +1,5 @@
+fault,runs,cloudwatch_delay_detected,cloudwatch_delay_mean,cloudwatch_delay_std,highres_delay_detected,highres_delay_mean,highres_delay_std,model_k1_delay_detected,model_k1_delay_mean,model_k1_delay_std,model_k2_delay_detected,model_k2_delay_mean,model_k2_delay_std,model_k3_delay_detected,model_k3_delay_mean,model_k3_delay_std
+cpu_stress,5,5/5,17.53,11.39,5/5,5.93,0.26,5/5,51.39,27.61,2/5,34.38,42.49,1/5,6.34,0.0
+db_block_hard,5,3/5,72.98,69.87,5/5,38.99,23.06,5/5,3.43,0.79,5/5,13.4,18.12,5/5,15.4,18.11
+db_reboot,3,3/3,45.26,22.36,3/3,3.79,4.62,3/3,30.11,30.37,2/3,40.65,35.04,0/3,,
+instance_kill,3,2/3,100.54,0.46,3/3,4.01,1.94,3/3,23.2,35.54,2/3,4.74,3.78,2/3,6.74,3.78

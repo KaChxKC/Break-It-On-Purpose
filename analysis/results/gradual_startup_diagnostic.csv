@@ -1,0 +1,5 @@
+fault,series,k1_alarm_within_2s_of_first_row,k3_alarm_median_after_first_row_s
+mem_leak,9,9,4.0
+pool_fill,16,7,8.0
+ramp_cpu,16,13,8.0
+ALL,41,29,8.0

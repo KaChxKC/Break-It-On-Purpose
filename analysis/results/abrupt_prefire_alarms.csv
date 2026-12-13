@@ -1,0 +1,5 @@
+fault,highres_prefire,model_k1_prefire,model_k2_prefire,model_k3_prefire,raw_k1_prefire,raw_k2_prefire,raw_k3_prefire,runs
+cpu_stress,0,3,0,0,3,0,0,5
+db_block_hard,5,3,1,0,3,0,0,5
+db_reboot,2,1,0,0,2,0,0,3
+instance_kill,3,2,1,0,3,1,1,3

@@ -1,0 +1,6 @@
+fault,runs,paired_runs,lead_mean,lead_std,ci_low,ci_high,model_earlier,tie,model_later
+cpu_stress,5,5,11.6,11.45,2.8,20.4,4,0,1
+db_block_hard,5,3,43.15,48.26,2.48,96.48,3,0,0
+db_reboot,3,3,41.47,18.58,20.8,56.8,3,0,0
+instance_kill,3,2,95.48,1.41,94.48,96.48,2,0,0
+ALL,16,13,38.68,36.6,20.44,58.45,12,0,1

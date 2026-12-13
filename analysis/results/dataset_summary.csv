@@ -1,0 +1,10 @@
+fault,session,runs,instance_series,samples,median_interval_s,mean_run_duration_s
+baseline (normal),20261024,1,2,609,2.0,600.7
+baseline (normal),20261025,1,2,608,2.0,600.1
+cpu_stress,20261024,5,10,496,2.0,91.7
+db_block_hard,20261024,5,10,744,2.0,141.5
+db_reboot,20261024,3,6,299,2.0,90.9
+instance_kill,20261024,3,7,398,2.0,105.3
+mem_leak,20261025,5,9,582,2.0,126.0
+pool_fill,20261025,8,16,1050,2.0,124.0
+ramp_cpu,20261025,8,16,1051,2.0,124.0

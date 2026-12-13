@@ -1,0 +1,7 @@
+fault,runs,paired_runs,lead_mean,lead_std,ci_low,ci_high,model_earlier,tie,model_later,experiment,k
+ALL,16,16,-11.63,42.96,-32.14,7.95,7,0,9,abrupt,1
+ALL,16,11,0.12,35.82,-20.66,20.12,5,1,5,abrupt,2
+ALL,16,8,14.29,23.68,1.24,30.7,4,0,4,abrupt,3
+ALL,21,21,18.28,6.81,15.32,20.96,21,0,0,gradual,1
+ALL,21,21,15.86,6.8,12.92,18.56,21,0,0,gradual,2
+ALL,21,21,13.08,7.54,9.81,16.14,20,1,0,gradual,3

@@ -1,0 +1,8 @@
+fault,mean,std
+cpu_stress,-0.24,0.16
+db_block_hard,22.07,3.4
+db_reboot,-10.32,0.0
+instance_kill,-1.48,0.45
+mem_leak,10.48,2.74
+pool_fill,-12.46,13.48
+ramp_cpu,10.98,12.86
